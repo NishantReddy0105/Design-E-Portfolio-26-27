@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillShare Hub | Student Peer Learning</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600&family=Raleway:wght@500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav role="navigation" aria-label="Main navigation">
+        <div class="container nav-content">
+            <a href="#" class="logo" onclick="showPage('home')" aria-label="SkillShare Hub Home">
+                <i class="fas fa-graduation-cap"></i> SkillShare Hub
+            </a>
+            <div class="nav-links">
+                <a onclick="showPage('home')" id="nav-home" class="active" role="button" tabindex="0">Home</a>
+                <a onclick="showPage('browse')" id="nav-browse" role="button" tabindex="0">Browse Skills</a>
+                <a onclick="showPage('offer')" id="nav-offer" role="button" tabindex="0">Offer a Skill</a>
+                <a onclick="showPage('requests')" id="nav-requests" role="button" tabindex="0">My Requests</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Home Page -->
+        <section id="home" class="page-section active" aria-labelledby="home-heading">
+            <div class="hero">
+                <h1 id="home-heading">Students Teaching Students</h1>
+                <p>Unlock the potential within our school. Share what you're good at, or learn something new from a peer.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" onclick="showPage('browse')">Browse Skills</button>
+                    <button class="btn btn-outline" onclick="showPage('offer')">Offer a Skill</button>
+                </div>
+            </div>
+
+            <div class="how-it-works">
+                <div class="step">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>1. Offer</h3>
+                    <p>Submit a skill you are confident in, from Algebra to Acoustic Guitar.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-search"></i>
+                    <h3>2. Browse</h3>
+                    <p>Look through the hub to find a skill you've always wanted to learn.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-paper-plane"></i>
+                    <h3>3. Request</h3>
+                    <p>Express interest. We'll help you get in touch with your peer tutor safely.</p>
+                </div>
+            </div>
+
+            <div class="guidelines">
+                <h3><i class="fas fa-shield-alt"></i> Community Guidelines</h3>
+                <p>Stay respectful, stay safe. No personal contact details are shared online. All meetups should happen in supervised school areas with teacher approval.</p>
+            </div>
+        </section>
+
+        <!-- Browse Skills Page -->
+        <section id="browse" class="page-section" aria-labelledby="browse-heading">
+            <h2 id="browse-heading">Find a Skill</h2>
+            
+            <div class="filters" role="search" aria-label="Skill filters">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-bar" 
+                    placeholder="Search for a skill (e.g. Math, Guitar...)" 
+                    onkeyup="filterSkills()"
+                    aria-label="Search skills"
+                >
+                <select id="catFilter" class="filter-select" onchange="filterSkills()" aria-label="Filter by category">
+                    <option value="All">All Categories</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Creative">Creative</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Practical">Practical</option>
+                </select>
+                <select id="levelFilter" class="filter-select" onchange="filterSkills()" aria-label="Filter by level">
+                    <option value="All">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div id="skillsGrid" class="skills-grid" aria-label="Skills list">
+                <!-- Skills will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Offer a Skill Page -->
+        <section id="offer" class="page-section" aria-labelledby="offer-heading">
+            <div class="form-container">
+                <h2 id="offer-heading">Offer Your Skill</h2>
+                <p style="margin-bottom: 20px; color: var(--text-muted);">Fill out the details below to list your skill on the hub.</p
+                <form id="offerForm" aria-label="Offer a skill form">
+                    <div class="form-group">
+                        <label for="offererName">First Name</label>
+                        <input type="text" id="offererName" required placeholder="e.g. Jamie">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="offererGrade">Your Grade</label>
+                        <select id="offererGrade" required>
+                            <option value="">Select Grade</option>
+                            <option value="7">Grade 7</option>
+                            <option value="8">Grade 8</option>
+                            <option value="9">Grade 9</option>
+                            <option value="10">Grade 10</option>
+                            <option value="11">Grade 11</option>
+                            <option value="12">Grade 12</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skillTitle">Skill Name</label>
+                        <input type="text" id="skillTitle" required placeholder="e.g. Python Programming">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skillCat">Category</label>
+                        <select id="skillCat" required>
+                            <option value="">Select Category</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Creative">Creative</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Practical">Practical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skillLevel">Level</label>
+                        <select id="skillLevel" required>
+                            <option value="">Select Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skillAvailability">Typical Availability</label>
+                        <input type="text" id="skillAvailability" required placeholder="e.g. Lunchtime, After school, Weekends">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skillDesc">Short Description</label>
+                        <textarea id="skillDesc" rows="3" required placeholder="What will you teach?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-plus-circle"></i> List My Skill
+                    </button>
+                </form>
+
+                <div id="preview-section" style="display:none;" aria-live="polite">
+                    <h3>Success! Preview of your listing:</h3>
+                    <div id="previewCard"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Requests Page -->
+        <section id="requests" class="page-section" aria-labelledby="requests-heading">
+            <div class="requests-header">
+                <h2 id="requests-heading">My Expressed Interests</h2>
+                <button class="btn btn-outline" onclick="clearRequests()">
+                    <i class="fas fa-trash-alt"></i> Clear All
+                </button>
+            </div>
+            <p id="emptyMsg" class="empty-message">You haven't requested any skills yet. Go to the Browse page to find something!</p>
+            <div id="requestsList" class="skills-grid" aria-label="Your requested skills">
+                <!-- Requests will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="alert" aria-live="assertive"></div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

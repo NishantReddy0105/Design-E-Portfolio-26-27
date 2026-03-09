@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "live-server",
+            "request": "launch",
+            "name": "Live Server: Open index.html",
+            "file": "${workspaceFolder}/index.html",
+            "root": "${workspaceFolder}"
+        }
+    ]
+}
+
